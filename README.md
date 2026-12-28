@@ -4,6 +4,10 @@ Python API and optional [MCP](https://modelcontextprotocol.io/) server for **Pro
 
 Local single-player only. The API reads and writes game memory. Use one controller at a time. Start a local match first.
 
+[MCP tools](docs/mcp-tools.md) · [Python API](docs/python-api.md) · [Examples](docs/examples.md) · [Troubleshooting](docs/troubleshooting.md) · [Agent instructions](AGENTS.md)
+
+Use Python 3.10+ and run the install commands from the repository root.
+
 ## Python
 
 ```powershell
