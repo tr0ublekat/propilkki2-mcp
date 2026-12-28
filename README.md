@@ -62,3 +62,8 @@ Try asking your agent: *“Use `get_state` to tell me the lake, time remaining a
 For actions, pass the current `session` and, when required, `hole_id`. Recheck state after a timeout; never repeat a command blindly.
 
 Tests: `python -m unittest discover -q`.
+
+## License
+
+This project's original code and documentation are distributed under the [MIT License](LICENSE).
+This license grants no rights to Pro Pilkki 2 or its assets. The game's own terms apply separately, including its restrictions on commercial and public use.
