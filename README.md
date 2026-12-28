@@ -68,3 +68,7 @@ Tests: `python -m unittest discover -q`.
 
 This project's original code and documentation are distributed under the [MIT License](LICENSE).
 This license grants no rights to Pro Pilkki 2 or its assets. The game's own terms apply separately, including its restrictions on commercial and public use.
+
+## Disclaimer
+
+This project is intended for educational and testing purposes only. Use it at your own risk. To the extent permitted by law, the author is not liable for any loss or damage arising from its use.
