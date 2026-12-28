@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "propilkki2-mcp"
+version = "0.1.0"
+description = "Local Python API and optional MCP server for Pro Pilkki 2 on Windows"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.30,<2"]
+
+[project.scripts]
+propilkki2-mcp = "pp2.mcp_server:main"
+
+[tool.setuptools]
+packages = ["pp2"]
+
+[tool.setuptools.package-data]
+pp2 = ["equipment.json"]

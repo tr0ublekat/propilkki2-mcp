@@ -1,0 +1,520 @@
+{
+  "game_version": "2.0.7",
+  "source": "Native inventory getters/constructor and FI/EN translation tables; no game functions called.",
+  "lures": [
+    {
+      "id": 0,
+      "group": 0,
+      "slot": 0,
+      "name_en": "Vertical, copper",
+      "name_fi": "Kuparipysty",
+      "guide_name_fi": "Kuparipysty"
+    },
+    {
+      "id": 1,
+      "group": 0,
+      "slot": 1,
+      "name_en": "Vertical, gold",
+      "name_fi": "Kultapysty",
+      "guide_name_fi": "Kultapysty"
+    },
+    {
+      "id": 2,
+      "group": 0,
+      "slot": 2,
+      "name_en": "Vertical, red/silver",
+      "name_fi": "Puna-hopea pysty",
+      "guide_name_fi": "Puna-hopea pysty"
+    },
+    {
+      "id": 3,
+      "group": 0,
+      "slot": 3,
+      "name_en": "Vertical, silver/hologram",
+      "name_fi": "Hopea-hologrammi pysty",
+      "guide_name_fi": "Hopea-hologrammi pysty"
+    },
+    {
+      "id": 4,
+      "group": 0,
+      "slot": 4,
+      "name_en": "Vertical, fluor.red",
+      "name_fi": "Fluoripuna pysty",
+      "guide_name_fi": "Fluoripuna pysty"
+    },
+    {
+      "id": 5,
+      "group": 0,
+      "slot": 5,
+      "name_en": "Vertical, copper 2",
+      "name_fi": "Kuparipysty 2",
+      "guide_name_fi": "Kuparipysty 2"
+    },
+    {
+      "id": 6,
+      "group": 0,
+      "slot": 6,
+      "name_en": "Vertical, silver",
+      "name_fi": "Hopeapysty",
+      "guide_name_fi": "Hopeapysty"
+    },
+    {
+      "id": 7,
+      "group": 0,
+      "slot": 7,
+      "name_en": "Vertical, gold 2",
+      "name_fi": "Kultapysty 2",
+      "guide_name_fi": "Kultapysty 2"
+    },
+    {
+      "id": 8,
+      "group": 0,
+      "slot": 8,
+      "name_en": "Vertical with wings, gold",
+      "name_fi": "Kultasiipipilkki",
+      "guide_name_fi": "Kultasiipipilkki"
+    },
+    {
+      "id": 9,
+      "group": 0,
+      "slot": 9,
+      "name_en": "Vertical, silver 2",
+      "name_fi": "Hopeapysty 2",
+      "guide_name_fi": "Hopeapysty 2"
+    },
+    {
+      "id": 10,
+      "group": 0,
+      "slot": 10,
+      "name_en": "Vertical with wings, copper",
+      "name_fi": "Kuparisiipipilkki",
+      "guide_name_fi": "Kuparisiipipilkki"
+    },
+    {
+      "id": 11,
+      "group": 0,
+      "slot": 11,
+      "name_en": "Vertical, copper 3",
+      "name_fi": "Kuparipysty 3",
+      "guide_name_fi": "Kuparipysty 3"
+    },
+    {
+      "id": 12,
+      "group": 0,
+      "slot": 12,
+      "name_en": "Vertical with wings, silver",
+      "name_fi": "Hopeasiipipilkki",
+      "guide_name_fi": "Hopeasiipipilkki"
+    },
+    {
+      "id": 13,
+      "group": 0,
+      "slot": 13,
+      "name_en": "Vertical, silver 4",
+      "name_fi": "Hopeapysty 4",
+      "guide_name_fi": "Hopeapysty 4"
+    },
+    {
+      "id": 14,
+      "group": 0,
+      "slot": 14,
+      "name_en": "Vertical, fluor.red 2",
+      "name_fi": "Fluoripuna pysty 2",
+      "guide_name_fi": "Fluoripuna pysty 2"
+    },
+    {
+      "id": 15,
+      "group": 0,
+      "slot": 15,
+      "name_en": "Vertical, copper 4",
+      "name_fi": "Kuparipysty 4",
+      "guide_name_fi": "Kuparipysty 4"
+    },
+    {
+      "id": 16,
+      "group": 1,
+      "slot": 0,
+      "name_en": "Horizontal, perch-color",
+      "name_fi": "Ahven tasapaino",
+      "guide_name_fi": "Ahven tasapaino"
+    },
+    {
+      "id": 17,
+      "group": 1,
+      "slot": 1,
+      "name_en": "Horizontal, silver",
+      "name_fi": "Hopea tasapaino",
+      "guide_name_fi": "Hopea tasapaino"
+    },
+    {
+      "id": 18,
+      "group": 1,
+      "slot": 2,
+      "name_en": "Horizontal, parrot-color",
+      "name_fi": "Papukaija tasapaino",
+      "guide_name_fi": "Papukaija tasapaino"
+    },
+    {
+      "id": 19,
+      "group": 1,
+      "slot": 3,
+      "name_en": "Horizontal, ambulance",
+      "name_fi": "Ambulanssi tasapaino",
+      "guide_name_fi": "Ambulanssi tasapaino"
+    },
+    {
+      "id": 20,
+      "group": 1,
+      "slot": 4,
+      "name_en": "Horizontal, ambulance 2",
+      "name_fi": "Ambulanssi tasapaino 2",
+      "guide_name_fi": "Ambulanssi tasapaino 2"
+    },
+    {
+      "id": 21,
+      "group": 1,
+      "slot": 5,
+      "name_en": "Horizontal, vendace-color",
+      "name_fi": "Muikku tasapaino",
+      "guide_name_fi": "Muikku tasapaino"
+    },
+    {
+      "id": 22,
+      "group": 1,
+      "slot": 6,
+      "name_en": "Horizontal, perch-color 2",
+      "name_fi": "Ahven tasapaino 2",
+      "guide_name_fi": "Ahven tasapaino 2"
+    },
+    {
+      "id": 23,
+      "group": 1,
+      "slot": 7,
+      "name_en": "Horizontal, red/silver",
+      "name_fi": "Puna-hopea tasapaino",
+      "guide_name_fi": "Puna-hopea tasapaino"
+    },
+    {
+      "id": 24,
+      "group": 1,
+      "slot": 8,
+      "name_en": "Horizontal, black/silver",
+      "name_fi": "Musta-hopea tasapaino",
+      "guide_name_fi": "Musta-hopea tasapaino"
+    },
+    {
+      "id": 25,
+      "group": 1,
+      "slot": 9,
+      "name_en": "Horizontal, vendace-color 2",
+      "name_fi": "Muikku tasapaino 2",
+      "guide_name_fi": "Muikku tasapaino 2"
+    },
+    {
+      "id": 26,
+      "group": 1,
+      "slot": 10,
+      "name_en": "Micro-horizontal, red",
+      "name_fi": "Punainen mikrotasapaino",
+      "guide_name_fi": "Punainen mikrotasapaino"
+    },
+    {
+      "id": 27,
+      "group": 1,
+      "slot": 11,
+      "name_en": "Micro-horizontal, light green",
+      "name_fi": "Vihertävä mikrotasapaino",
+      "guide_name_fi": "Vihertävä mikrotasapaino"
+    },
+    {
+      "id": 28,
+      "group": 1,
+      "slot": 12,
+      "name_en": "Micro-horizontal, light green 2",
+      "name_fi": "Vihertävä mikrotasapaino 2",
+      "guide_name_fi": "Vihertävä mikrotasapaino 2"
+    },
+    {
+      "id": 29,
+      "group": 1,
+      "slot": 13,
+      "name_en": "Micro-horizontal, orange",
+      "name_fi": "Oranssi mikrotasapaino",
+      "guide_name_fi": "Oranssi mikrotasapaino"
+    },
+    {
+      "id": 30,
+      "group": 1,
+      "slot": 14,
+      "name_en": "Micro-horizontal, perch-color",
+      "name_fi": "Ahven mikrotasapaino",
+      "guide_name_fi": "Ahven mikrotasapaino"
+    },
+    {
+      "id": 31,
+      "group": 1,
+      "slot": 15,
+      "name_en": "Horizontal, fattie",
+      "name_fi": "Patula",
+      "guide_name_fi": "Patula"
+    },
+    {
+      "id": 32,
+      "group": 2,
+      "slot": 0,
+      "name_en": "Burbot lure 1",
+      "name_fi": "Matikka pilkki 1",
+      "guide_name_fi": "Madepilkki 1"
+    },
+    {
+      "id": 33,
+      "group": 2,
+      "slot": 1,
+      "name_en": "Burbot lure 2",
+      "name_fi": "Matikka pilkki 2",
+      "guide_name_fi": "Madepilkki 2"
+    },
+    {
+      "id": 34,
+      "group": 2,
+      "slot": 2,
+      "name_en": "Striped spoon",
+      "name_fi": "Raitalusikka",
+      "guide_name_fi": "Raitalusikka"
+    },
+    {
+      "id": 35,
+      "group": 2,
+      "slot": 3,
+      "name_en": "Red spoon",
+      "name_fi": "Punainen lusikka",
+      "guide_name_fi": "Punainen lusikka"
+    },
+    {
+      "id": 36,
+      "group": 2,
+      "slot": 4,
+      "name_en": "Charr spoon 1",
+      "name_fi": "Rautulätkä 1",
+      "guide_name_fi": "Rautulätkä 1"
+    },
+    {
+      "id": 37,
+      "group": 2,
+      "slot": 5,
+      "name_en": "Charr spoon 2",
+      "name_fi": "Rautulätkä 2",
+      "guide_name_fi": "Rautulätkä 2"
+    },
+    {
+      "id": 38,
+      "group": 2,
+      "slot": 6,
+      "name_en": "Red leech",
+      "name_fi": "Punainen leech",
+      "guide_name_fi": "Punainen leech"
+    },
+    {
+      "id": 39,
+      "group": 2,
+      "slot": 7,
+      "name_en": "Green leech",
+      "name_fi": "Vihreä leech",
+      "guide_name_fi": "Vihreä leech"
+    },
+    {
+      "id": 40,
+      "group": 2,
+      "slot": 8,
+      "name_en": "Flea, yellow",
+      "name_fi": "Keltainen mormyska",
+      "guide_name_fi": "Keltainen mormyska"
+    },
+    {
+      "id": 41,
+      "group": 2,
+      "slot": 9,
+      "name_en": "Flea, silver",
+      "name_fi": "Hopea mormyska",
+      "guide_name_fi": "Hopea mormyska"
+    },
+    {
+      "id": 42,
+      "group": 2,
+      "slot": 10,
+      "name_en": "Flea, fluor.",
+      "name_fi": "Fluoriväri mormyska",
+      "guide_name_fi": "Fluoriväri mormyska"
+    },
+    {
+      "id": 43,
+      "group": 2,
+      "slot": 11,
+      "name_en": "Flea, copper",
+      "name_fi": "Kupari mormyska",
+      "guide_name_fi": "Kupari mormyska"
+    },
+    {
+      "id": 44,
+      "group": 2,
+      "slot": 12,
+      "name_en": "Flea, black",
+      "name_fi": "Musta mormyska",
+      "guide_name_fi": "Musta mormyska"
+    },
+    {
+      "id": 45,
+      "group": 2,
+      "slot": 13,
+      "name_en": "Flea, red",
+      "name_fi": "Punainen mormyska",
+      "guide_name_fi": "Punainen mormyska"
+    },
+    {
+      "id": 46,
+      "group": 2,
+      "slot": 14,
+      "name_en": "Flea, red/yellow",
+      "name_fi": "Punakeltainen mormyska",
+      "guide_name_fi": "Punakeltainen mormyska"
+    },
+    {
+      "id": 47,
+      "group": 2,
+      "slot": 15,
+      "name_en": "Micro-flea",
+      "name_fi": "Mikromormyska",
+      "guide_name_fi": "Mikromormyska"
+    },
+    {
+      "id": 48,
+      "group": 3,
+      "slot": 0,
+      "name_en": "Weight and baithook",
+      "name_fi": "Paino ja syöttikoukku",
+      "guide_name_fi": "Paino ja syöttikoukku"
+    },
+    {
+      "id": 49,
+      "group": 3,
+      "slot": 1,
+      "name_en": "Weight and baithook",
+      "name_fi": "Paino ja syöttikoukku",
+      "guide_name_fi": "Paino ja syöttikoukku"
+    },
+    {
+      "id": 50,
+      "group": 3,
+      "slot": 2,
+      "name_en": "Weight and baithook",
+      "name_fi": "Paino ja syöttikoukku",
+      "guide_name_fi": "Paino ja syöttikoukku"
+    }
+  ],
+  "baits": [
+    {
+      "slot": 0,
+      "key": "red_maggot",
+      "name_en": "Red fly maggot",
+      "name_fi": "Punainen kärpäsentoukka"
+    },
+    {
+      "slot": 1,
+      "key": "white_maggot",
+      "name_en": "White fly maggot",
+      "name_fi": "Valkoinen kärpäsentoukka"
+    },
+    {
+      "slot": 2,
+      "key": "green_maggot",
+      "name_en": "Green fly maggot",
+      "name_fi": "Vihreä kärpäsentoukka"
+    },
+    {
+      "slot": 3,
+      "key": "blue_maggot",
+      "name_en": "Blue fly maggot",
+      "name_fi": "Sininen kärpäsentoukka"
+    },
+    {
+      "slot": 4,
+      "key": "bloodworm",
+      "name_en": "Blood worm",
+      "name_fi": "Surviaisen toukka"
+    },
+    {
+      "slot": 5,
+      "key": "shrimp",
+      "name_en": "Shrimp",
+      "name_fi": "Katkarapu"
+    },
+    {
+      "slot": 6,
+      "key": "striped_paste",
+      "name_en": "Striped Powerbait",
+      "name_fi": "Raidallinen tahna"
+    },
+    {
+      "slot": 7,
+      "key": "red_paste",
+      "name_en": "Red Powerbait",
+      "name_fi": "Punainen tahna"
+    },
+    {
+      "slot": 8,
+      "key": "green_paste",
+      "name_en": "Green Powerbait",
+      "name_fi": "Vihreä tahna"
+    },
+    {
+      "slot": 9,
+      "key": "fish_bait",
+      "name_en": "Minnow fish",
+      "name_fi": "Syöttikala"
+    }
+  ],
+  "rods": [
+    {
+      "slot": 0,
+      "guide_number": 1,
+      "name_en": "Light flea rod (1)",
+      "name_fi": "Morrivapa (1)"
+    },
+    {
+      "slot": 1,
+      "guide_number": 2,
+      "name_en": "Standard rod (2)",
+      "name_fi": "Perusvapa (2)"
+    },
+    {
+      "slot": 2,
+      "guide_number": 3,
+      "name_en": "Strong rod (3)",
+      "name_fi": "Vahva tasurivapa (3)"
+    },
+    {
+      "slot": 3,
+      "guide_number": 4,
+      "name_en": "Heavy rod (4)",
+      "name_fi": "Supervahva vapa (4)"
+    },
+    {
+      "slot": 4,
+      "guide_number": null,
+      "name_en": "Flag rod",
+      "name_fi": "Lippuvapa"
+    },
+    {
+      "slot": 5,
+      "guide_number": null,
+      "name_en": "Flag rod",
+      "name_fi": "Lippuvapa"
+    },
+    {
+      "slot": 6,
+      "guide_number": null,
+      "name_en": "Flag rod",
+      "name_fi": "Lippuvapa"
+    }
+  ]
+}
