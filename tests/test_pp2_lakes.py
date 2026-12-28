@@ -57,6 +57,8 @@ class ParserTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'found 0'):
                 current_lake(nav, folder)
             path.write_bytes(lake(self.pcx(pixels)))
+            nav.lakes_dir = Path(folder)
+            self.assertEqual(current_lake(nav), 'lake')
             self.assertEqual(current_lake(nav, folder), 'lake')
             (Path(folder) / 'copy.ves').write_bytes(path.read_bytes())
             with self.assertRaisesRegex(RuntimeError, 'found 2'):

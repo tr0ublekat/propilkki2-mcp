@@ -4,6 +4,18 @@
 
 The base package uses the standard library. No MCP server is required. Open one `with Nav() as game:` context per local match. The context closes process handles; it does not retrieve the lure or return the player.
 
+## Start a local match
+
+Open the game manually with a saved player. Before opening `Nav`:
+
+```python
+from pp2.startup import start_match
+
+print(start_match("meri", "spring", "morning", 15))
+```
+
+Skip this call for an existing round. See [supported settings](mcp-tools.md#start-a-match).
+
 ## Inspect
 
 | Import from | Call | Result |

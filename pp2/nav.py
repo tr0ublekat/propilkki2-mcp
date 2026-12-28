@@ -3,6 +3,7 @@
 import ctypes
 import ctypes.wintypes as wt
 import math
+from pathlib import Path
 import struct
 import sys
 import time
@@ -12,8 +13,8 @@ for name, result, args in (
     ('CreateToolhelp32Snapshot', wt.HANDLE, [wt.DWORD, wt.DWORD]),
     ('Process32First', wt.BOOL, [wt.HANDLE, ctypes.c_void_p]),
     ('Process32Next', wt.BOOL, [wt.HANDLE, ctypes.c_void_p]),
-    ('Module32First', wt.BOOL, [wt.HANDLE, ctypes.c_void_p]),
-    ('Module32Next', wt.BOOL, [wt.HANDLE, ctypes.c_void_p]),
+    ('Module32FirstW', wt.BOOL, [wt.HANDLE, ctypes.c_void_p]),
+    ('Module32NextW', wt.BOOL, [wt.HANDLE, ctypes.c_void_p]),
     ('OpenProcess', wt.HANDLE, [wt.DWORD, wt.BOOL, wt.DWORD]),
     ('CloseHandle', wt.BOOL, [wt.HANDLE]),
     ('ReadProcessMemory', wt.BOOL, [wt.HANDLE, ctypes.c_void_p, ctypes.c_void_p,
@@ -32,7 +33,7 @@ OFF_TARGET = 0x4A0
 
 class Nav:
     def __init__(self):
-        self.pid = self.h = self.base = self.human = self._wh = None
+        self.pid = self.h = self.base = self.human = self._wh = self.lakes_dir = None
 
     def close(self):
         for attr in ('_wh', 'h'):
@@ -40,7 +41,7 @@ class Nav:
             if handle:
                 k32.CloseHandle(handle)
                 setattr(self, attr, None)
-        self.pid = self.base = self.human = None
+        self.pid = self.base = self.human = self.lakes_dir = None
 
     def __enter__(self):
         self.attach()
@@ -74,13 +75,13 @@ class Nav:
         finally:
             k32.CloseHandle(snap)
 
-    def attach(self):
+    def attach(self, *, require_player=True):
         self.close()
         class MI(ctypes.Structure):
             _fields_ = [('dwSize', wt.DWORD), ('module', wt.DWORD), ('pid', wt.DWORD),
                         ('global_usage', wt.DWORD), ('process_usage', wt.DWORD),
                         ('base', ctypes.c_void_p), ('size', wt.DWORD), ('handle', wt.HMODULE),
-                        ('name', ctypes.c_char * 256), ('path', ctypes.c_char * 260)]
+                        ('name', ctypes.c_wchar * 256), ('path', ctypes.c_wchar * 260)]
         self.pid = self.game_pid()
         if self.pid is None:
             raise RuntimeError('ProPilkki2.exe not running')
@@ -89,12 +90,13 @@ class Nav:
             raise ctypes.WinError(ctypes.get_last_error())
         try:
             mi = MI(); mi.dwSize = ctypes.sizeof(mi)
-            found = k32.Module32First(snap, ctypes.byref(mi))
+            found = k32.Module32FirstW(snap, ctypes.byref(mi))
             while found:
-                if mi.name == b'ProPilkki2.exe':
+                if mi.name.lower() == 'propilkki2.exe':
+                    self.lakes_dir = Path(mi.path).parent / 'lakes'
                     self.base = mi.base
                     break
-                found = k32.Module32Next(snap, ctypes.byref(mi))
+                found = k32.Module32NextW(snap, ctypes.byref(mi))
         finally:
             k32.CloseHandle(snap)
         if self.base is None:
@@ -102,6 +104,8 @@ class Nav:
         self.h = k32.OpenProcess(0x410, False, self.pid)  # QUERY | VM_READ
         if not self.h:
             raise ctypes.WinError(ctypes.get_last_error())
+        if not require_player:
+            return
         try:
             self._resolve_human()
         except BaseException:

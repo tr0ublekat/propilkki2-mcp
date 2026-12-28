@@ -15,11 +15,17 @@ class LocalToolsTests(unittest.TestCase):
         self.nav.read_i32.return_value = 7
         self.session = '42:1000:123'
 
+    def test_startup_respects_game_lock(self):
+        with self.tools._operation(), patch('pp2.mcp_server.startup') as api:
+            with self.assertRaisesRegex(RuntimeError, 'running'):
+                self.tools.start_match('meri', 'winter', 'day', 15)
+            self.assertFalse(api.mock_calls)
+
     def test_server_has_no_strategy_tools(self):
         import asyncio
         names = {tool.name for tool in asyncio.run(self.tools.mcp.list_tools())}
-        self.assertTrue({'get_state', 'fish', 'equip'} <= names)
-        self.assertTrue(names.isdisjoint({'plan', 'compete'}))
+        self.assertTrue({'start_match', 'get_state', 'fish', 'equip'} <= names)
+        self.assertTrue(names.isdisjoint({'plan', 'compete', 'launch_game'}))
 
     def test_stale_session_lan_wrong_hole_and_busy_controller_do_not_fish(self):
         with patch('pp2.mcp_server.fish_hole') as run:

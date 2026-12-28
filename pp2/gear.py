@@ -17,6 +17,10 @@ def _check_local(nav, identity):
     if (not nav.revalidate() or nav.human != h or nav.read_ptr(h + 0x52C) != match or
             nav.read_ptr(h + 0x528) != holder or any(nav.read(nav.base + 0x3C84B8, 8))):
         raise RuntimeError('local round changed; inspect state')
+    _check_controller(nav)
+
+
+def _check_controller(nav):
     c = nav.read_ptr(nav.base + 0x3BC7B8)
     if (not c or nav.read_i32(c) != -1 or any(nav.read(c + 4, 1)) or
             any(nav.read(c + 0x20, 7)) or any(nav.read(nav.base + 0x3BCD54, 2))):

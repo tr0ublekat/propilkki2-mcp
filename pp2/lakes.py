@@ -56,7 +56,7 @@ def pcx_pixels(dm):
     rows = [out[r*stride:r*stride+w] for r in range(h)]
     return w, h, rows
 
-def current_lake(nav, lakes_dir=LAKES_DIR) -> str:
+def current_lake(nav, lakes_dir=None) -> str:
     """Identify a unique installed lake by the full live depth grid and depth table."""
     def source():
         if not nav.revalidate():
@@ -73,6 +73,8 @@ def current_lake(nav, lakes_dir=LAKES_DIR) -> str:
     pixels = nav.read(ptr, width * height)
     table = nav.read(holder + 0x1EFD8, 68)
     matches = []
+    if lakes_dir is None:
+        lakes_dir = nav.lakes_dir
     for path in Path(lakes_dir).glob('*.ves'):
         data = sections(path)
         if data.get('<DEPTH_TABLE>') != table or '<DEPTHMAP>' not in data:

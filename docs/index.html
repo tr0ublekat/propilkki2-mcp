@@ -5,10 +5,10 @@
   <meta name="google-site-verification" content="2d_FwiHDW2PtdbtvVWARH34NByXRHAshODiehp8tFHQ" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pro Pilkki 2 MCP Server &amp; Python API for Windows</title>
-  <meta name="description" content="Connect Python scripts and AI agents to Pro Pilkki 2. Set up the local MCP server, inspect a match and automate ice fishing with 11 tools.">
+  <meta name="description" content="Connect Python scripts and AI agents to Pro Pilkki 2. Set up the local MCP server, inspect a match and automate ice fishing with 12 tools.">
   <link rel="canonical" href="https://tr0ublekat.github.io/propilkki2-mcp/">
   <meta property="og:title" content="Pro Pilkki 2 MCP Server &amp; Python API">
-  <meta property="og:description" content="11 tools for local ice fishing in Pro Pilkki 2 on Windows.">
+  <meta property="og:description" content="12 tools for local ice fishing in Pro Pilkki 2 on Windows.">
   <meta property="og:image" content="https://tr0ublekat.github.io/propilkki2-mcp/lake.png">
   <meta property="og:url" content="https://tr0ublekat.github.io/propilkki2-mcp/">
   <meta property="og:type" content="website">
@@ -30,7 +30,7 @@
   <div class="lake">
     <div class="intro">
       <h1>Pro Pilkki 2 MCP</h1>
-      <p>Automate ice fishing in Pro Pilkki 2 with the Python API or give an AI agent 11 local MCP tools.</p>
+      <p>Automate ice fishing in Pro Pilkki 2 with the Python API or give an AI agent 12 local MCP tools.</p>
       <div class="actions"><a href="#setup">Get started</a><a href="#tools">Explore tools</a></div>
     </div>
   </div>
@@ -38,7 +38,7 @@
     <div>
       <h2>Quick start</h2>
       <p>Use Python 3.10+ on Windows with Pro Pilkki 2 v2.0.7. Clone the <a href="https://github.com/tr0ublekat/propilkki2-mcp">repository</a> and open PowerShell in its root folder.</p>
-      <p><strong>Local single-player only.</strong> The API reads and writes game memory. Start a match and use one controller at a time.</p>
+      <p><strong>Local single-player only.</strong> The API reads and writes game memory. Use one controller at a time.</p>
     </div>
     <div class="terminal">
       <div class="switch" aria-label="Setup options">
@@ -73,10 +73,11 @@ with Nav() as game:
   <section id="tools">
     <div>
       <h2>MCP tools</h2>
-      <p>Start with <code>get_state</code>. Pass its <code>session</code> to every other tool. Check the current hole and player state before sending a command.</p>
+      <p>In a match, call <code>get_state</code>. Pass its <code>session</code> to all in-match controls. Check the current hole and player state before sending a command.</p>
       <p>After a timeout, inspect the game before retrying. <a href="https://github.com/tr0ublekat/propilkki2-mcp/blob/main/docs/troubleshooting.md">Recovery steps</a></p>
     </div>
     <div class="reference">
+      <details><summary><code>start_match</code><span>Start a local match</span></summary><p>Open the game manually. From the main or play menu, use a saved player and pass lake (e.g. meri), season (autumn, winter, spring), period (morning, day, evening) and minutes (10, 15, 30, 60, 90 or 120). Never replaces an active match.</p></details>
       <details><summary><code>get_state</code><span>Inspect the match</span></summary><p>No arguments. Returns session, lake, position, time, selected gear and catch. At a hole it also reports depth and bite state.</p></details>
       <details><summary><code>walk_to</code><span>Walk to a point</span></summary><p>Pass x_m and y_m in world metres. Start standing idle and check the route first. The player walks in a straight line.</p></details>
       <details><summary><code>select_drill</code><span>Change the drill</span></summary><p>Set diameter_inches to 4 or 6. Stand idle in the start area with at least 65 seconds left.</p></details>

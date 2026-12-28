@@ -2,7 +2,15 @@
 
 [Setup](../README.md#mcp) · [Examples](examples.md) · [Troubleshooting](troubleshooting.md)
 
-Call `get_state` with `{}` first. Every other tool requires the **session** string from that response. The tables list the **remaining** arguments. Values after `=` are defaults.
+## Start a match
+
+Open the standard Windows game manually. Skip this step if already in a match. No session is required.
+
+`start_match` with `{"lake":"meri","season":"spring","period":"morning","minutes":15}` waits for the main or play menu and uses the saved player and first start area. Leave input idle during startup. It returns the session, lake, conditions, duration and remaining time after verifying the running match.
+
+Use the installed `.ves` filename without extension from the single-game catalog (46 entries in the tested installation). Seasons: `autumn`, `winter`, `spring`. Periods: `morning`, `day`, `evening`. Minutes: 10, 15, 30, 60, 90 or 120. If startup fails, inspect the game before another request. No tool ends a match.
+
+In a match, call `get_state` with `{}` first. All in-match controls require the **session** string from that response. The tables list the **remaining** arguments. Values after `=` are defaults.
 
 ## Read the game
 

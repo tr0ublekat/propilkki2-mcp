@@ -11,6 +11,7 @@ from pp2.gear import change_gear, change_drill
 from pp2.fishing import follow_fight
 from pp2.lakes import current_lake
 from pp2.nav import Nav
+from pp2 import startup
 from pp2.relocate import relocate as move_from_hole, return_to_start
 from pp2.match import match_state
 
@@ -23,10 +24,18 @@ def _session(nav):
 
 
 @contextmanager
-def _game(expected=None):
+def _operation():
     if not _busy.acquire(blocking=False):
         raise RuntimeError('another game operation is running')
     try:
+        yield
+    finally:
+        _busy.release()
+
+
+@contextmanager
+def _game(expected=None):
+    with _operation():
         with Nav() as nav:
             session = _session(nav)
             if expected is not None:
@@ -37,8 +46,17 @@ def _game(expected=None):
             yield nav
             if not nav.revalidate() or _session(nav) != session:
                 raise RuntimeError('session changed; inspect before retrying')
-    finally:
-        _busy.release()
+
+
+@mcp.tool()
+def start_match(lake: str, season: Literal['autumn', 'winter', 'spring'],
+                period: Literal['morning', 'day', 'evening'],
+                minutes: Literal[10, 15, 30, 60, 90, 120]) -> dict[str, Any]:
+    """Start one local match from the main or play menu with the existing player.
+    Use the .ves filename without extension. Wait for startup; never retry blindly.
+    """
+    with _operation():
+        return startup.start_match(lake, season, period, minutes)
 
 
 @mcp.tool()

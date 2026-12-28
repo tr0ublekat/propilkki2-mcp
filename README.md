@@ -1,12 +1,13 @@
 # Pro Pilkki 2 (PP2) — MCP Server & Python API
 
-Control the **Pro Pilkki 2** ice fishing simulator on Windows from a Python script or an AI agent. Use the Python API directly or connect an agent through 11 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) tools.
+Control the **Pro Pilkki 2** ice fishing simulator on Windows from a Python script or an AI agent. Use the Python API directly or connect an agent through 12 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) tools.
 
+- **Start a match:** select a lake, season, period and duration.
 - **Inspect a match:** read the lake, weather, time remaining, tackle and catch totals.
 - **Move on the ice:** walk to coordinates, drill a hole, relocate and return to weigh-in.
 - **Fish:** change gear, set lure depth, jig, detect bites and strike automatically.
 
-**Local single-player only.** Tested with ProPilkki2.exe v2.0.7. The API reads and writes game memory. Start a local match and use one controller at a time.
+**Local single-player only.** Tested with ProPilkki2.exe v2.0.7. The API reads and writes game memory. Use one controller at a time. Open the game manually, then call [start_match](docs/mcp-tools.md#start-a-match).
 
 [MCP tools](docs/mcp-tools.md) · [Python API](docs/python-api.md) · [Examples](docs/examples.md) · [Troubleshooting](docs/troubleshooting.md) · [Agent instructions](AGENTS.md)
 
