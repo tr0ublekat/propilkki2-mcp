@@ -1,14 +1,29 @@
-# Pro Pilkki 2 MCP
+# Pro Pilkki 2 (PP2) — MCP Server & Python API
 
-Python API and optional [MCP](https://modelcontextprotocol.io/) server for **Pro Pilkki 2 v2.0.7** on Windows. Inspect a match, move, drill, change tackle and fish.
+Control the **Pro Pilkki 2** ice fishing simulator on Windows from a Python script or an AI agent. Use the Python API directly or connect an agent through 11 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) tools.
 
-Local single-player only. The API reads and writes game memory. Use one controller at a time. Start a local match first.
+- **Inspect a match:** read the lake, weather, time remaining, tackle and catch totals.
+- **Move on the ice:** walk to coordinates, drill a hole, relocate and return to weigh-in.
+- **Fish:** change gear, set lure depth, jig, detect bites and strike automatically.
+
+**Local single-player only.** Tested with ProPilkki2.exe v2.0.7. The API reads and writes game memory. Start a local match and use one controller at a time.
 
 [MCP tools](docs/mcp-tools.md) · [Python API](docs/python-api.md) · [Examples](docs/examples.md) · [Troubleshooting](docs/troubleshooting.md) · [Agent instructions](AGENTS.md)
 
-Use Python 3.10+ and run the install commands from the repository root.
+## Quick start
+
+Use Python 3.10+ on Windows. Open PowerShell and clone the repository:
+
+```powershell
+git clone https://github.com/tr0ublekat/propilkki2-mcp.git
+cd propilkki2-mcp
+```
+
+Choose **one** installation below. The MCP option includes the Python API.
 
 ## Python
+
+Read the current lake and catch totals without sending game input. No MCP server or third-party runtime dependencies are required.
 
 ```powershell
 python -m pip install .
@@ -29,7 +44,7 @@ with Nav() as game:
 python -m pip install ".[mcp]"
 ```
 
-Add this stdio server to your MCP client, using the same Python environment:
+Add the stdio server to your MCP client. If the client uses a different Python environment, replace `python` with the full path to the interpreter used for installation:
 
 ```json
 {
@@ -42,6 +57,8 @@ Add this stdio server to your MCP client, using the same Python environment:
 }
 ```
 
-Call `get_state` first. Pass its `session` and, when required, `hole_id` to subsequent tools. Recheck state after a timeout; never repeat a command blindly.
+Try asking your agent: *“Use `get_state` to tell me the lake, time remaining and total catch weight. Don't move or fish.”*
+
+For actions, pass the current `session` and, when required, `hole_id`. Recheck state after a timeout; never repeat a command blindly.
 
 Tests: `python -m unittest discover -q`.
