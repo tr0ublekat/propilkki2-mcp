@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro Pilkki 2 MCP Server &amp; Python API for Windows</title>
+  <meta name="description" content="Connect Python scripts and AI agents to Pro Pilkki 2. Set up the local MCP server, inspect a match and automate ice fishing with 11 tools.">
+  <link rel="canonical" href="https://tr0ublekat.github.io/propilkki2-mcp/">
+  <meta property="og:title" content="Pro Pilkki 2 MCP Server &amp; Python API">
+  <meta property="og:description" content="11 tools for local ice fishing in Pro Pilkki 2 on Windows.">
+  <meta property="og:image" content="https://tr0ublekat.github.io/propilkki2-mcp/lake.png">
+  <meta property="og:url" content="https://tr0ublekat.github.io/propilkki2-mcp/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="perch.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="#home"><img src="perch.svg" width="42" height="34" alt="">PP2 MCP</a>
+    <a href="#setup">Quick start</a>
+    <a href="#tools">Tools</a>
+    <a href="#docs">Docs</a>
+    <a class="github" href="https://github.com/tr0ublekat/propilkki2-mcp" aria-label="GitHub repository"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.63-5.48 5.93.43.37.81 1.1.81 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></svg><span>GitHub</span></a>
+  </nav>
+</header>
+<main id="home">
+  <div class="lake">
+    <div class="intro">
+      <h1>Pro Pilkki 2 MCP</h1>
+      <p>Automate ice fishing in Pro Pilkki 2 with the Python API or give an AI agent 11 local MCP tools.</p>
+      <div class="actions"><a href="#setup">Get started</a><a href="#tools">Explore tools</a></div>
+    </div>
+  </div>
+  <section id="setup">
+    <div>
+      <h2>Quick start</h2>
+      <p>Use Python 3.10+ on Windows with Pro Pilkki 2 v2.0.7. Clone the <a href="https://github.com/tr0ublekat/propilkki2-mcp">repository</a> and open PowerShell in its root folder.</p>
+      <p><strong>Local single-player only.</strong> The API reads and writes game memory. Start a match and use one controller at a time.</p>
+    </div>
+    <div class="terminal">
+      <div class="switch" aria-label="Setup options">
+        <button type="button" aria-pressed="true" data-option="mcp">MCP server</button>
+        <button type="button" aria-pressed="false" data-option="python">Python API</button>
+      </div>
+      <div id="mcp">
+        <pre><code>python -m pip install ".[mcp]"</code></pre>
+        <p>Add this to your MCP client’s configuration:</p>
+        <pre><code>{
+  "mcpServers": {
+    "propilkki2": {
+      "command": "python",
+      "args": ["-m", "pp2.mcp_server"]
+    }
+  }
+}</code></pre>
+      </div>
+      <div id="python">
+        <pre><code>python -m pip install .</code></pre>
+        <p>Inspect a match without sending game input:</p>
+        <pre><code>from pp2.nav import Nav
+from pp2.lakes import current_lake
+from pp2.fishing import catch_totals
+
+with Nav() as game:
+    print(current_lake(game))
+    print(catch_totals(game))</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="tools">
+    <div>
+      <h2>MCP tools</h2>
+      <p>Start with <code>get_state</code>. Pass its <code>session</code> to every other tool. Check the current hole and player state before sending a command.</p>
+      <p>After a timeout, inspect the game before retrying. <a href="https://github.com/tr0ublekat/propilkki2-mcp/blob/main/docs/troubleshooting.md">Recovery steps</a></p>
+    </div>
+    <div class="reference">
+      <details><summary><code>get_state</code><span>Inspect the match</span></summary><p>No arguments. Returns session, lake, position, time, selected gear and catch. At a hole it also reports depth and bite state.</p></details>
+      <details><summary><code>walk_to</code><span>Walk to a point</span></summary><p>Pass x_m and y_m in world metres. Start standing idle and check the route first. The player walks in a straight line.</p></details>
+      <details><summary><code>select_drill</code><span>Change the drill</span></summary><p>Set diameter_inches to 4 or 6. Stand idle in the start area with at least 65 seconds left.</p></details>
+      <details><summary><code>drill_here</code><span>Drill a hole</span></summary><p>Only set free_ice_confirmed to true after checking the ice. Save the returned hole_id.</p></details>
+      <details><summary><code>relocate</code><span>Move to fresh ice</span></summary><p>Pass hole_id, x_m and y_m with the lure raised. Set drill_after to true to drill on arrival.</p></details>
+      <details><summary><code>equip</code><span>Change tackle</span></summary><p>While seated with the lure raised, pass hole_id, kind and number. Use rod (1–4), lure (0–47) or bait (0–9).</p></details>
+      <details><summary><code>fish</code><span>Fish with the current rig</span></summary><p>Pass hole_id. Set attempts (1–10), min_score (1–100), bite_timeout_s (1–120), depth_cm or jig. A bite timeout leaves the lure in the water.</p></details>
+      <details><summary><code>present</code><span>Adjust depth or jig once</span></summary><p>With the lure down, pass hole_id and a depth_cm target, jig: true, or both. Check the actual depth after movement.</p></details>
+      <details><summary><code>retrieve</code><span>Raise the lure</span></summary><p>Pass hole_id only when the lure is settled and no bite is active. Check the outcome before acting again.</p></details>
+      <details><summary><code>follow_landing</code><span>Observe a hooked fish</span></summary><p>Pass hole_id during an ongoing fight. Optional timeout_s is 1–300 seconds. This does not strike again.</p></details>
+      <details><summary><code>return_to_weigh_in</code><span>Return to the start</span></summary><p>Pass hole_id, or −1 if standing idle. Arrival in the weigh-in area does not confirm the final score.</p></details>
+    </div>
+  </section>
+  <section id="docs">
+    <h2>Documentation</h2>
+    <div class="links">
+      <a href="https://github.com/tr0ublekat/propilkki2-mcp/blob/main/docs/mcp-tools.md">MCP tool reference ↗</a>
+      <a href="https://github.com/tr0ublekat/propilkki2-mcp/blob/main/docs/python-api.md">Python API ↗</a>
+      <a href="https://github.com/tr0ublekat/propilkki2-mcp/blob/main/docs/examples.md">Examples ↗</a>
+      <a href="https://github.com/tr0ublekat/propilkki2-mcp/blob/main/docs/troubleshooting.md">Troubleshooting ↗</a>
+      <a href="https://github.com/tr0ublekat/propilkki2-mcp/blob/main/AGENTS.md">Agent instructions ↗</a>
+    </div>
+  </section>
+</main>
+<footer>Unofficial project for Pro Pilkki 2. <a href="https://github.com/tr0ublekat/propilkki2-mcp">Source on GitHub</a></footer>
+</body>
+</html>
