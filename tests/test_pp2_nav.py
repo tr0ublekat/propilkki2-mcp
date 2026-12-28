@@ -238,6 +238,53 @@ class ConditionsTests(unittest.TestCase):
 
 
 class MemoryTests(unittest.TestCase):
+    @patch('pp2.nav.k32.WriteProcessMemory')
+    @patch('pp2.nav.k32.OpenProcess')
+    @patch('pp2.nav.k32.QueryFullProcessImageNameW')
+    def test_incompatible_game_never_opens_write_handle(self, query, open_process, write):
+        n = Nav()
+        n.h, n.pid, n.base = 10, 42, 0x400000
+        n.read = Mock(return_value=bytes(40))
+        query.return_value = False
+        with self.assertRaisesRegex(RuntimeError, 'cannot identify'):
+            n._write(100, 1)
+        query.return_value = True
+        with self.assertRaisesRegex(RuntimeError, 'cannot read game version'):
+            n._write(100, 1)
+        with patch('pp2.nav._file_version', return_value=(2, 0, 8, 0)):
+            with self.assertRaisesRegex(RuntimeError, 'unsupported game version'):
+                n._write(100, 1)
+        n.read.assert_not_called()
+        with patch('pp2.nav._file_version', return_value=(2, 0, 7, 0)):
+            with self.assertRaisesRegex(RuntimeError, 'memory layout'):
+                n._write_buffer(100, ctypes.create_string_buffer(b'meri'), 5)
+        open_process.assert_not_called()
+        write.assert_not_called()
+
+    @patch('pp2.nav.k32.CloseHandle')
+    @patch('pp2.nav.k32.OpenProcess', return_value=11)
+    @patch('pp2.nav.k32.QueryFullProcessImageNameW', return_value=True)
+    @patch('pp2.nav._file_version', side_effect=[(2, 0, 7, 0), (2, 0, 8, 0)])
+    def test_verified_handle_is_reused_only_until_close(self, file_version, query, open_process, close):
+        def transfer(handle, address, buffer, size, transferred):
+            ctypes.cast(transferred, ctypes.POINTER(ctypes.c_size_t)).contents.value = size
+            return True
+
+        n = Nav()
+        n.h, n.pid, n.base = 10, 42, 0x400000
+        n.read = Mock(return_value=struct.pack('<5d', 7.3, 9.2, 12.1, 14.2, 18.3))
+        with patch('pp2.nav.k32.WriteProcessMemory', side_effect=transfer) as write:
+            n._write(100, 1)
+            n._write(101, 0, size=1)
+            n.read.assert_called_once_with(0x7405C8, 40)
+            n.close()
+            n.h, n.pid, n.base = 12, 42, 0x400000
+            with self.assertRaisesRegex(RuntimeError, 'unsupported game version'):
+                n._write(100, 1)
+            self.assertEqual(file_version.call_count, 2)
+            self.assertEqual(write.call_count, 2)
+            open_process.assert_called_once_with(0x28, False, 42)
+
     def test_rod_flag_matches_game_comparison(self):
         for flag, substate, clip, expected in ((0, 0, 5, False), (1, 0, 5, True),
                                                (0x3e052c11, 0, 5, False), (0, 1, 5, True),

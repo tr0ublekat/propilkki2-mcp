@@ -7,7 +7,7 @@ Control the **Pro Pilkki 2** ice fishing simulator on Windows from a Python scri
 - **Move on the ice:** walk to coordinates, drill a hole, relocate and return to weigh-in.
 - **Fish:** change gear, set lure depth, jig, detect bites and strike automatically.
 
-**Local single-player only.** Tested with ProPilkki2.exe v2.0.7. The API reads and writes game memory. Use one controller at a time. Open the game manually, then call [start_match](docs/mcp-tools.md#start-a-match).
+**Local single-player only.** Controls require ProPilkki2.exe v2.0.7 and a [compatible memory layout](docs/troubleshooting.md#build-compatibility). The API reads and writes game memory. Use one controller at a time. Open the game manually, then call [start_match](docs/mcp-tools.md#start-a-match).
 
 [MCP tools](docs/mcp-tools.md) · [Python API](docs/python-api.md) · [Examples](docs/examples.md) · [Troubleshooting](docs/troubleshooting.md) · [Agent instructions](AGENTS.md)
 

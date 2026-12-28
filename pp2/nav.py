@@ -17,6 +17,7 @@ for name, result, args in (
     ('Module32NextW', wt.BOOL, [wt.HANDLE, ctypes.c_void_p]),
     ('OpenProcess', wt.HANDLE, [wt.DWORD, wt.BOOL, wt.DWORD]),
     ('CloseHandle', wt.BOOL, [wt.HANDLE]),
+    ('QueryFullProcessImageNameW', wt.BOOL, [wt.HANDLE, wt.DWORD, wt.LPWSTR, ctypes.POINTER(wt.DWORD)]),
     ('ReadProcessMemory', wt.BOOL, [wt.HANDLE, ctypes.c_void_p, ctypes.c_void_p,
                                   ctypes.c_size_t, ctypes.POINTER(ctypes.c_size_t)]),
     ('WriteProcessMemory', wt.BOOL, [wt.HANDLE, ctypes.c_void_p, ctypes.c_void_p,
@@ -25,10 +26,36 @@ for name, result, args in (
     fn = getattr(k32, name)
     fn.restype, fn.argtypes = result, args
 
+version = ctypes.WinDLL('version')
+version.GetFileVersionInfoSizeW.argtypes = [wt.LPCWSTR, ctypes.POINTER(wt.DWORD)]
+version.GetFileVersionInfoSizeW.restype = wt.DWORD
+version.GetFileVersionInfoW.argtypes = [wt.LPCWSTR, wt.DWORD, wt.DWORD, ctypes.c_void_p]
+version.GetFileVersionInfoW.restype = wt.BOOL
+version.VerQueryValueW.argtypes = [ctypes.c_void_p, wt.LPCWSTR, ctypes.POINTER(ctypes.c_void_p),
+                                   ctypes.POINTER(wt.UINT)]
+version.VerQueryValueW.restype = wt.BOOL
+
 OFF_GLOBAL_HUMAN = 0x3C849C
 OFF_VTABLE_HUMAN = 0x2D9758
 OFF_POS = 0x4C8
 OFF_TARGET = 0x4A0
+
+
+def _file_version(path):
+    size = version.GetFileVersionInfoSizeW(path, None)
+    if not size:
+        raise RuntimeError('cannot read game version; controls disabled')
+    data = ctypes.create_string_buffer(size)
+    info, length = ctypes.c_void_p(), wt.UINT()
+    if (not version.GetFileVersionInfoW(path, 0, size, data) or
+            not version.VerQueryValueW(data, '\\', ctypes.byref(info), ctypes.byref(length)) or
+            not info.value or length.value < 52):
+        raise RuntimeError('invalid game version resource; controls disabled')
+    # VS_FIXEDFILEINFO stores the file version in two high/low word pairs.
+    signature, _, ms, ls = struct.unpack('<4I', ctypes.string_at(info, 16))
+    if signature != 0xFEEF04BD:
+        raise RuntimeError('invalid game version signature; controls disabled')
+    return ms >> 16, ms & 0xffff, ls >> 16, ls & 0xffff
 
 
 class Nav:
@@ -182,6 +209,21 @@ class Nav:
     def anim_obj(self):
         return self.read_ptr(self.human + 0x5D4)
 
+    def _check_control_build(self):
+        if not self.h:
+            raise RuntimeError('game not attached')
+        path = ctypes.create_unicode_buffer(32768)
+        length = wt.DWORD(len(path))
+        if not k32.QueryFullProcessImageNameW(self.h, 0, path, ctypes.byref(length)):
+            raise RuntimeError('cannot identify game executable; controls disabled')
+        actual = _file_version(path.value)
+        if actual != (2, 0, 7, 0):
+            found = '.'.join(map(str, actual))
+            raise RuntimeError(f'unsupported game version {found}; controls require ProPilkki2.exe v2.0.7')
+        # The same start-time table is present in both menus and live matches.
+        if struct.unpack('<5d', self.read(self.base + 0x3405C8, 40)) != (7.3, 9.2, 12.1, 14.2, 18.3):
+            raise RuntimeError('unexpected game memory layout; controls disabled')
+
     def _write(self, addr, value, *, size=4):
         if size not in (1, 4) or (size == 1 and not 0 <= value <= 255):
             raise ValueError('write requires an int32 or a single unsigned byte')
@@ -191,6 +233,7 @@ class Nav:
         if not 0 < size <= ctypes.sizeof(data):
             raise ValueError('invalid buffer length')
         if self._wh is None:
+            self._check_control_build()
             self._wh = k32.OpenProcess(0x28, False, self.pid)  # VM_WRITE | VM_OPERATION
             if not self._wh:
                 self._wh = None
